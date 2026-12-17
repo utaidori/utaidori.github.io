@@ -219,29 +219,43 @@ padding: .25rem 1rem;
 table.pasintaj-kunvenoj th {
 text-align: left;
 }
+
 table.pasintaj-kunvenoj th:nth-child(1),
-table.pasintaj-kunvenoj td:nth-child(1) {
-background-color: #f8f5ee;
+table.pasintaj-kunvenoj td.vol {
+    background-color: #f8f5ee;
+    text-align: right;
 }
+
 table.pasintaj-kunvenoj th:nth-child(5),
-table.pasintaj-kunvenoj td:nth-child(5) {
-width: 3rem;
-text-align: right;
+table.pasintaj-kunvenoj td.attendees {
+    width: 3rem;
+    text-align: right;
 }
-table.pasintaj-kunvenoj th:nth-child(1) {
-text-align: right;
+
+table.pasintaj-kunvenoj td.vol,
+table.pasintaj-kunvenoj td.dato,
+table.pasintaj-kunvenoj td.attendees {
+    font-family: monospace;
 }
-table.pasintaj-kunvenoj td:nth-child(1),
-table.pasintaj-kunvenoj td:nth-child(2),
-table.pasintaj-kunvenoj td:nth-child(5) {
-font-family: monospace;
+
+table.pasintaj-kunvenoj td.vol {
+    width: 2em;
 }
-table.pasintaj-kunvenoj td:nth-child(1) {
-width: 2em;
-text-align: right;
+
+table.pasintaj-kunvenoj td.dato {
+    width: 7em;
 }
-table.pasintaj-kunvenoj td:nth-child(2) {
-width: 7em;
+
+table.pasintaj-kunvenoj td {
+    vertical-align: top;
+}
+
+table.pasintaj-kunvenoj tr.kontinua {
+    border-bottom: none;
+}
+
+table.pasintaj-kunvenoj td[rowspan] {
+    border-bottom: thin solid #ddd;
 }
 
 /* インライン */
@@ -478,32 +492,31 @@ function toggleLanguage() {
 				<th><span lang="ja">参加</span><span lang="eo">Ĉeesto</span></th>
 			</tr>
 		</thead>
-		<tbody>
-			{% assign all_sorted = site.data.legokunvenoj | sort: "vol" %}
-			{% for item in all_sorted %}
-				{% if item.vol != next_item.vol %}
-			<tr>
-				<td>{{ item.vol }}</td>
-				<td>{{ item.date | date: "%Y.%m.%d" }}</td>
 
-				<td>
-					{% for work in item.works %}
-						{{ work.title }}
-						{% unless forloop.last %}<br>{% endunless %}
-					{% endfor %}
-				</td>
-				<td>
-					{% for work in item.works %}
-						{{ work.author }}
-						{% unless forloop.last %}<br>{% endunless %}
-					{% endfor %}
-				</td>
+<tbody>
+    {% assign all_sorted = site.data.legokunvenoj | sort: "vol" %}
+    {% for item in all_sorted %}
+        {% if item.vol != next_item.vol %}
+            {% assign work_count = item.works | size %}
+            {% for work in item.works %}
+            <tr{% unless forloop.last %} class="kontinua"{% endunless %}>
+                {% if forloop.first %}
+                <td class="vol" rowspan="{{ work_count }}">{{ item.vol }}</td>
+                <td class="dato" rowspan="{{ work_count }}">{{ item.date | date: "%Y.%m.%d" }}</td>
+                {% endif %}
 
-				<td>{{ item.attendees }}</td>
-			</tr>
-				{% endif %}
-			{% endfor %}
-		</tbody>
+                <td>{{ work.title }}</td>
+                <td>{{ work.author }}</td>
+
+                {% if forloop.first %}
+                <td class="attendees" rowspan="{{ work_count }}">{{ item.attendees }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+</tbody>
+
 	</table>
 </div>
 
