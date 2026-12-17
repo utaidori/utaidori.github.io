@@ -1,3 +1,12 @@
+- vol: 28
+  date: "2026-12-20"
+  works:
+    - title: 'Poemoj'
+      author: "Clarence Bicknell"
+    - title: 'Ho ve, iam eĉ mi estis juna'
+      author: "Trevor Steele"
+  attendees: 0
+
 - vol: 27
   date: "2026-11-28"
   works:
@@ -7,7 +16,7 @@
       author: "William Auld kaj Marjorie Boulton"
     - title: 'Antaŭdiro de la ciganino'
       author: "Vasilj Eroŝenko"
-  attendees: 0
+  attendees: 6
 
 - vol: 26
   date: "2026-10-24"
