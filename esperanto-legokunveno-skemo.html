@@ -54,7 +54,7 @@ margin: 0.2rem 0;
 min-width: 120px;
 }
 
-/* ボタン */
+/* ボタン, 外部リンク */
 button,
 a.ekstera-ligilo {
 margin: .5rem 0 .5rem .3rem;
@@ -78,9 +78,12 @@ text-decoration: none;
 color: #333;
 }
 
-a.ekstera-ligilo:hover {
-color: #888;
+a.ekstera-ligilo:hover,
+#langToggle:hover {
+color: #333;
+background-color: #eee9df;
 }
+
 a.ekstera-ligilo::after {
 padding-left: .5em;
 vertical-align: middle;
@@ -88,9 +91,6 @@ content: url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" w
 }
 
 /* ボタン: 言語切り替え */
-#langToggle:hover {
-color: #888;
-}
 .lang-ja button#langToggle  {
 font-size: 100%;
 }
@@ -194,17 +194,17 @@ border-bottom: thin solid #efefef;
 table.principo tr:last-child {
 border-width: 0;
 }
-table.principo td {
+table.principo th, table.principo td {
 padding: .5em .9em;
 vertical-align: top;
 }
-table.principo td:nth-child(1) {
+table.principo th {
 font-weight: bold;
 background-color: #f8f5ee;
 color: #333;
 text-align: center;
 }
-.lang-ja table.principo td:nth-child(1) {
+.lang-ja table.principo th {
 min-width: 6em; 
 }
 table.principo ol {
@@ -281,6 +281,7 @@ width: 2em;
     padding-left: .4rem;
     padding-right: .4rem;
     white-space: nowrap;
+    }
 }
 
 table.pasintaj-kunvenoj td.dato {
@@ -333,12 +334,14 @@ font-style: oblique;
 
 	<style>
 	/* 言語切り替えのCSS */
-.lang-ja [lang="eo"] {
+.lang-ja [lang="eo"]:not(#langToggle) {
 display: none !important;
 }
-.lang-eo [lang="ja"] {
+
+.lang-eo [lang="ja"]:not(#langToggle) {
 display: none !important;
 }
+
 /* すべての言語要素のデフォルトdisplayを保険で設定（消失防止） */
 [lang="ja"], [lang="eo"] {
 display: revert;  /* ブラウザのデフォルトに戻す（initialより安全） */
@@ -358,12 +361,14 @@ function toggleLanguage() {
 		html.lang = 'eo';  // lang属性も変更
 		document.title = "Lego-kunveno «Venu, legemuloj!»";
 		document.getElementById('langToggle').textContent = '日本語で表示';
+    document.getElementById('langToggle').lang = 'ja';
 } else {
 		html.classList.remove('lang-eo');
 		html.classList.add('lang-ja');
 		html.lang = 'ja';
 		document.title = "エスペラント小説読書会 Venu, legemuloj!";
 		document.getElementById('langToggle').textContent = 'Vidigu en Esperanto';
+    document.getElementById('langToggle').lang = 'eo';
 	}
 }
 	</script>
@@ -372,7 +377,7 @@ function toggleLanguage() {
 <body>
 
 <header>
-	<button type="button" id="langToggle" onclick="toggleLanguage()">Vidigu en Esperanto</button>
+  <button type="button" id="langToggle" lang="eo" onclick="toggleLanguage()">Vidigu en Esperanto</button>
 </header>
 
 <main>
@@ -447,17 +452,17 @@ function toggleLanguage() {
 
 <table class="principo" lang="ja">
 	<tr>
-		<td>テキスト</td>
+		<th scope="row">テキスト</th>
 		<td>
 参加者には作品の原文と日本語訳のPDFを事前に送ります。
 		</td>
 	</tr>
 	<tr>
-		<td>準備</td>
+		<th scope="row">準備</th>
 		<td>テキストを読むのは当日初めてでも構いませんが、事前に読んでおくと内容が分かりやすいです。</td>
 	</tr>
 	<tr>
-		<td>進めかた</td>
+		<th scope="row">進めかた</th>
 		<td>
 			<ol>
 				<li>共有画面のテキストを順に音読。</li>
@@ -466,38 +471,38 @@ function toggleLanguage() {
 		</td>
 	</tr>
 	<tr>
-		<td>会場</td>
+		<th scope="row">会場</th>
 		<td>Google Meet</td>
 	</tr>
 	<tr>
-		<td>時間</td>
+		<th scope="row">時間</th>
 		<td>1時間</td>
 	</tr>
 	<tr>
-		<td>プライバシー</td>
+		<th scope="row">プライバシー</th>
 		<td>当読書会は<strong>録画も配信もされません</strong>。</td>
 	</tr>
 	<tr>
-		<td>参加申し込み</td>
+		<th scope="row">参加申し込み</th>
 		<td><a href="mailto:utaidori@gmail.com">utaidori@gmail.com</a></td>
 	</tr>
 </table>
 
 <table class="principo" lang="eo">
 	<tr>
-		<td>Teksto</td>
+		<th scope="row">Teksto</th>
 	 <!-- <td>La aliĝintoj anticipe ricevos la originalan tekston kaj ĝian tradukaĵon en la formo de PDF.</td>
 	-->
 		<td>Aliĝintoj anticipe ricevos ciferecan tekston kaj ankaŭ tradukon kiel helpilon.</td>
 	</tr>
 	<tr>
-		<td>Preparo</td>
+		<th scope="row">Preparo</th>
 <!--		<td>La tekston oni povas anticipe legi por pli facile kompreni la enhavon ol unuafoje legi surloke.</td>
 -->
 		<td>Antaŭlegado de la teksto ne estas deviga, tamen helpos vian komprenon.</td>
 		</tr>
 	<tr>
-		<td>Procedo</td>
+		<th scope="row">Procedo</th>
 		<td>
 			<ol>
 				<li>Laŭvica legado per komuna ekrano.</li>
@@ -506,19 +511,19 @@ function toggleLanguage() {
 		</td>
 	</tr>
 	<tr>
-		<td>Kunvenejo</td>
+		<th scope="row">Kunvenejo</th>
 		<td>Google Meet</td>
 	</tr>
 	<tr>
-		<td>Tempo</td>
+		<th scope="row">Tempo</th>
 		<td>1 horo</td>
 	</tr>
 	<tr>
-		<td>Privateco</td>
+		<th scope="row">Privateco</th>
 		<td>Oni <strong>neniam</strong> registros nek publikigos la kunvenojn.</td>
 	</tr>
 	<tr>
-		<td>Aliĝo</td>
+		<th scope="row">Aliĝo</th>
 		<td>Mesaĝu al <a href="mailto:utaidori@gmail.com">utaidori@gmail.com</a></td>
 	</tr>
 </table>
@@ -532,11 +537,11 @@ function toggleLanguage() {
 	<table class="pasintaj-kunvenoj">
 		<thead>
 			<tr>
-				<th><span lang="ja">#</span><span lang="eo">#</span></th>
-				<th><span lang="ja">日付</span><span lang="eo">Dato</span></th>
-				<th><span lang="ja">作品</span><span lang="eo">Verko</span></th>
-				<th><span lang="ja">著者</span><span lang="eo">Aŭtoro</span></th>
-				<th><span lang="ja">参加</span><span lang="eo">Ĉeesto</span></th>
+				<th scope="col"><span lang="ja">#</span><span lang="eo">#</span></th>
+				<th scope="col"><span lang="ja">日付</span><span lang="eo">Dato</span></th>
+				<th scope="col"><span lang="ja">作品</span><span lang="eo">Verko</span></th>
+				<th scope="col"><span lang="ja">著者</span><span lang="eo">Aŭtoro</span></th>
+				<th scope="col"><span lang="ja">参加</span><span lang="eo">Ĉeesto</span></th>
 			</tr>
 		</thead>
 
@@ -618,7 +623,7 @@ function toggleLanguage() {
 	<p><strong>Literatura Vivo</strong> は新しいオンライン文芸誌です。最新号からバックナンバーまで、ウェブサイトから無料でダウンロードできます。</p>
 </section>
 
-<a href="https://www.sinoatlantic.com/vivo/index.html">Literatura Vivo</a>
+<a class="ekstera-ligilo" href="https://www.sinoatlantic.com/vivo/index.html">Literatura Vivo</a>
 
 <!--  -->
 
