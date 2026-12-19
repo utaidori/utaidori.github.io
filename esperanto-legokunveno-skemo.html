@@ -55,7 +55,8 @@ min-width: 120px;
 }
 
 /* ボタン */
-button {
+button,
+a.ekstera-ligilo {
 margin: .5rem 0 .5rem .3rem;
 padding: .7em 1em;
 border: thin solid #888;
@@ -66,18 +67,24 @@ font-weight: normal;
 font-size: 1em;
 box-shadow: 0 8px 3px -5px rgba(64,64,64,0.2);
 }
-button a::after {
-padding-left: .5em;
-vertical-align: middle;
-content: url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23555555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' );
+
+a.ekstera-ligilo {
+display: inline-block;
 }
-button a:link, 
-button a:visited {
+
+a.ekstera-ligilo:link,
+a.ekstera-ligilo:visited {
 text-decoration: none;
 color: #333;
 }
-button a:hover {
+
+a.ekstera-ligilo:hover {
 color: #888;
+}
+a.ekstera-ligilo::after {
+padding-left: .5em;
+vertical-align: middle;
+content: url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23555555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' );
 }
 
 /* ボタン: 言語切り替え */
@@ -108,6 +115,11 @@ padding: 1.3rem 0 0.6rem 5.5rem;
 h2 {
 margin-top: 3em;
 font-size: 1.3rem;
+}
+@media screen and (max-width: 600px) {
+    h2 {
+    margin-top: 2em;
+    }
 }
 .lang-eo h2 {
 margin-bottom: 0;
@@ -156,6 +168,17 @@ margin-left: 0;
 width: 100%;       /* 親要素いっぱいに広げる */
 overflow-x: auto;  /* 横方向にはみ出したらスクロールバーを出す */
 -webkit-overflow-scrolling: touch; /* iOSでのスクロールを滑らかにする */
+}
+.rul-gvido {
+display: none;
+}
+@media screen and (max-width: 600px) {
+    .rul-gvido {
+    display: block;
+    font-size: .8rem;
+    color: #666;
+    margin: .5rem 0;
+    }
 }
 
 /* 読書会の概要 */
@@ -212,51 +235,70 @@ table.pasintaj-kunvenoj tr {
 border-bottom: thin solid #ddd;
 vertical-align: text-top;
 }
+
 table.pasintaj-kunvenoj th,
 table.pasintaj-kunvenoj td {
 padding: .25rem 1rem;
 }
+
+@media screen and (max-width: 600px) {
+    table.pasintaj-kunvenoj th,
+    table.pasintaj-kunvenoj td {
+    padding: .25rem .4rem;
+    }
+}
+
+
 table.pasintaj-kunvenoj th {
 text-align: left;
 }
 
 table.pasintaj-kunvenoj th:nth-child(1),
 table.pasintaj-kunvenoj td.vol {
-    background-color: #f8f5ee;
-    text-align: right;
+background-color: #f8f5ee;
+text-align: right;
 }
 
 table.pasintaj-kunvenoj th:nth-child(5),
 table.pasintaj-kunvenoj td.attendees {
-    width: 3rem;
-    text-align: right;
+width: 3rem;
+text-align: right;
 }
 
 table.pasintaj-kunvenoj td.vol,
 table.pasintaj-kunvenoj td.dato,
 table.pasintaj-kunvenoj td.attendees {
-    font-family: monospace;
+font-family: monospace;
 }
 
 table.pasintaj-kunvenoj td.vol {
-    width: 2em;
+width: 2em;
+}
+@media screen and (max-width: 600px) {
+    table.pasintaj-kunvenoj th:nth-child(1),
+    table.pasintaj-kunvenoj td.vol {
+    width: 1.5em;
+    padding-left: .4rem;
+    padding-right: .4rem;
+    white-space: nowrap;
 }
 
 table.pasintaj-kunvenoj td.dato {
-    width: 7em;
+/*width: 7em;*/
+white-space: nowrap;
 }
 
 table.pasintaj-kunvenoj td {
-    vertical-align: top;
+vertical-align: top;
 }
 
 table.pasintaj-kunvenoj tr.kontinua {
-    /*border-bottom: none*/
-				border-bottom: 1px solid #ededed;
+/*border-bottom: none*/
+border-bottom: 1px solid #ededed;
 }
 
 table.pasintaj-kunvenoj td[rowspan] {
-    border-bottom: thin solid #ddd;
+border-bottom: thin solid #ddd;
 }
 
 /* インライン */
@@ -330,7 +372,7 @@ function toggleLanguage() {
 <body>
 
 <header>
-	<button id="langToggle" onclick="toggleLanguage()">Vidigu en Esperanto</button>
+	<button type="button" id="langToggle" onclick="toggleLanguage()">Vidigu en Esperanto</button>
 </header>
 
 <main>
@@ -482,6 +524,10 @@ function toggleLanguage() {
 </table>
 
 <h2><span lang="ja">過去の読書会</span><span lang="eo">Pasintaj kunvenoj</span></h2>
+<p class="rul-gvido">
+    <span lang="ja">表は左右にスクロールできます</span>
+    <span lang="eo">La tabelo estas horizontale rulebla</span>
+</p>
 <div class="tablo-kovrilo">
 	<table class="pasintaj-kunvenoj">
 		<thead>
@@ -541,8 +587,8 @@ function toggleLanguage() {
 	<p>Bobelarto regule okazigas lego-kunvenon nomatan Legosalono, kiun oni anoncas per la novaĵletero kaj retejo.</p>
 </section>
 
-<button><a href="https://bobelarto.ink/" target="_new" rel=”noopener”>Bobelarto</a></button>
-<button><a href="https://bobelarto.ink/eo/konkurso/" target="_new" rel=”noopener”>Interkultura Novelo Konkurso</a></button>
+<a class="ekstera-ligilo" href="https://bobelarto.ink/">Bobelarto</a>
+<a class="ekstera-ligilo" href="https://bobelarto.ink/eo/konkurso/">Interkultura Novelo Konkurso</a>
 <!--  -->
 
 <section lang="ja">
@@ -558,7 +604,7 @@ function toggleLanguage() {
 	Ĝiaj kunvenoj principe estas registrataj kaj spekteblas en YouTube. Se ĝi interesas vin, min kontaktu.</p>
 </section>
 
-<button><a href="https://www.youtube.com/@esperantoindonesia/videos" target="_new" rel=”noopener”>Esperanto Indonesia ĉe YouTube</a></button>
+<a class="ekstera-ligilo" href="https://www.youtube.com/@esperantoindonesia/videos">Esperanto Indonesia ĉe YouTube</a>
 
 <!--  -->
 
@@ -572,7 +618,7 @@ function toggleLanguage() {
 	<p><strong>Literatura Vivo</strong> は新しいオンライン文芸誌です。最新号からバックナンバーまで、ウェブサイトから無料でダウンロードできます。</p>
 </section>
 
-<button><a href="https://www.sinoatlantic.com/vivo/index.html" target="_new" rel=”noopener”>Literatura Vivo</a></button>
+<a href="https://www.sinoatlantic.com/vivo/index.html">Literatura Vivo</a>
 
 <!--  -->
 
